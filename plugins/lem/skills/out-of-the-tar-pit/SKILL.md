@@ -1,6 +1,6 @@
 ---
 license: MIT
-name: lem-review-software-complexity
+name: out-of-the-tar-pit
 description: Review software complexity in a feature, workflow, or architecture. Apply Out of the Tar Pit to identify essential state and logic and reduce accidental state and control.
 ---
 

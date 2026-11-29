@@ -1,0 +1,13 @@
+{
+  "name": "lem-skills",
+  "description": "Personal skills for Codex and Claude Code.",
+  "owner": {
+    "name": "Ivan Lemeshev"
+  },
+  "plugins": [
+    {
+      "name": "lem",
+      "source": "./plugins/lem"
+    }
+  ]
+}

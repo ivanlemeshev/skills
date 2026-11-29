@@ -1,6 +1,7 @@
 # AGENTS.md
 
 - Always use ASD-STE100 Simplified Technical English in all comments and documentation.
+- Keep a sentence only when it helps the reader act, decide, understand a non-obvious point, or navigate. Remove it when nearby headings, tables, or instructions already provide the same information.
 - Keep each Markdown prose paragraph on one source line. Preserve structural line breaks in lists, tables, and code blocks.
 - Format Markdown tables with aligned columns, consistent cell padding, and a header separator row.
 - Use `git` and `gh` only for read-only operations. Apply this rule to aliases, scripts, and `gh api` requests.

@@ -1,79 +1,77 @@
 # Skills
 
-Reusable skills in the [Agent Skills format](https://agentskills.io/specification). Each skill has one source package for compatible agents.
-
 ## Available skills
 
-| Skill                            | Purpose                                                                     | Requirements                                     |
-| -------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------ |
-| `lem-review`                     | Review pull requests, branches, staged changes, or local changes.           | Git. GitHub CLI for GitHub pull request reviews. |
-| `lem-review-software-complexity` | Identify essential state and logic and reduce accidental state and control. | None.                                            |
-| `lem-tech-design-docs`           | Write, verify, and edit API, system design, and plan documents.             | None.                                            |
-| `lem-technical-writing`          | Write and edit short, clear technical documentation and code comments.      | None.                                            |
+| Skill                | Purpose                                                                                                          | Requirements                                     |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `review`             | Review code changes. Give findings with evidence in plain technical English.                                     | Git. GitHub CLI for GitHub pull request reviews. |
+| `out-of-the-tar-pit` | Apply Out of the Tar Pit to find essential state and logic and reduce accidental complexity.                     | None.                                            |
+| `technical-writing`  | Write and edit technical prose and code comments. Remove redundant sentences. Draft and review design documents. | None.                                            |
 
-## Install
+## Install from GitHub
 
-Use GitHub CLI with `gh skill` support. Replace `SKILL_NAME` with a name from the table above.
-
-For Codex:
+Codex:
 
 ```sh
-gh skill install ivanlemeshev/skills SKILL_NAME --agent codex --scope user
+codex plugin marketplace add ivanlemeshev/skills
+codex plugin add lem@lem-skills
 ```
 
-For Claude Code:
+Claude Code:
 
 ```sh
-gh skill install ivanlemeshev/skills SKILL_NAME --agent claude-code --scope user
+claude plugin marketplace add ivanlemeshev/skills
+claude plugin install lem@lem-skills --scope user
 ```
 
-Both commands install the selected skill package. They work in Bash and PowerShell. GitHub CLI selects the latest release, or the default branch when no release exists. Add `--pin <tag-or-commit>` to select a specific version. Use the appropriate `--agent` value to install for another supported agent.
+Use `$lem:<skill-name>` in Codex or `/lem:<skill-name>` in Claude Code.
 
-Invoke the installed skill by its name. Codex uses `$SKILL_NAME`. Claude Code uses `/SKILL_NAME`. Replace `SKILL_NAME` with the installed skill name. Pass the input that the selected skill needs. Invocation settings depend on the agent.
+## Update
 
-## Add a skill
-
-```text
-skills/
-  lem-example/
-    SKILL.md
-    references/
-      guide.md
-```
-
-Add each new skill under `skills/lem-<name>/`. Use the same name in the folder and the `SKILL.md` frontmatter. The frontmatter requires `name` and `description`. Keep instructions and resources portable. Add references, scripts, or assets only when the skill needs them. Add the skill to the table above.
-
-## Validate
-
-This command checks all skills without publishing a release.
+Codex:
 
 ```sh
-gh skill publish --dry-run
+codex plugin marketplace upgrade lem-skills
+codex plugin add lem@lem-skills
 ```
 
-Use an empty temporary directory for a local installation check:
+Claude Code:
 
 ```sh
-gh skill install . SKILL_NAME --from-local --agent codex --dir /tmp/skills-check
+claude plugin marketplace update lem-skills
+claude plugin update lem@lem-skills
 ```
 
-Repeat with `--agent claude-code` and a different temporary directory.
+## Remove
+
+These commands uninstall the plugin and remove the marketplace.
+
+Codex:
+
+```sh
+codex plugin remove lem@lem-skills
+codex plugin marketplace remove lem-skills
+```
+
+Claude Code:
+
+```sh
+claude plugin uninstall lem@lem-skills --scope user
+claude plugin marketplace remove lem-skills
+```
+
+To install one skill without the plugin, use `gh skill install ivanlemeshev/skills <skill-name> --agent <codex|claude-code> --scope user`. Update it with `gh skill update <skill-name>`.
 
 ## Release
 
-Release versions come from Git tags. The latest `vX.Y.Z` tag is the base for the next release.
-
-Update the skills and README. Run the release task from `main`:
-
-```sh
-mise run release -- patch
-```
-
-Use `minor` or `major` instead of `patch` when needed. The task commits and pushes `main`, then creates and pushes the next version tag. GitHub Actions validates the tag with mise and publishes the GitHub release. Run the local check before pushing:
+Set the `version` in `plugins/lem/.claude-plugin/plugin.json`, then run the release from `main` after checks pass. `mise run release` defaults to a patch release. Pass `minor` or `major` when needed.
 
 ```sh
 mise run check
+mise run release
 ```
+
+The task stages and commits all changes, pushes `main`, then creates and pushes a version tag. GitHub Actions checks the tag and creates the GitHub release.
 
 ## License
 
