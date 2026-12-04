@@ -33,6 +33,24 @@ test "$(git branch --show-current)" = main || {
   exit 1
 }
 
+# Show the changes that the release commits, then ask before any change to the repository.
+echo "Latest release: ${latest_tag:-none}"
+echo "Next release: $tag"
+changes=$(git status --short)
+if [ -n "$changes" ]; then
+  echo 'The release commits these changes:'
+  echo "$changes"
+fi
+printf 'Release %s and push it to origin? [y/N] ' "$tag"
+read -r answer </dev/tty || answer=
+case "$answer" in
+  y | Y | yes | YES) ;;
+  *)
+    echo 'Release cancelled.'
+    exit 1
+    ;;
+esac
+
 git add --all
 git diff --cached --check
 if ! git diff --cached --quiet; then
