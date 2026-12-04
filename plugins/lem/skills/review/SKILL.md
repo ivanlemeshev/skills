@@ -44,6 +44,22 @@ Assign one severity to each finding.
 - **`major`.** A correctness, reliability, compatibility, or significant performance defect that normally blocks approval.
 - **`minor`.** A localized defect worth fixing that does not normally block approval.
 
+## Assess merge risk
+
+A change with no defects can still have high operational risk. Give each signal a value of `low`, `medium`, or `high`. If you cannot verify a signal, use `high`.
+
+- **Blast radius.** The callers, shared modules, services, and user flows that the change affects indirectly.
+- **Behavioral complexity.** Changes to concurrency, the order of operations, state transitions, or core algorithms. Do not use the number of changed lines.
+- **Potential damage.** The effect of a failure in production. A one-way door, such as a destructive migration or a breaking change to an external contract, is `high`.
+
+The merge risk is the highest signal value. Use the first review lane that applies.
+
+1. **Red: escalate to human spec and PR review.** The merge risk is `high`, or at least one finding is `critical` or `major`.
+2. **Yellow: human PR or work-package review.** The merge risk is `medium`, at least one finding is `minor`, or the review has a material coverage limitation.
+3. **Green: eligible for automatic approval.** No other lane applies.
+
+When the merge risk is `medium` or `high`, give one mitigation that decreases the risk and keeps the specified behavior. For example, split a migration into expand and contract steps, or put the change behind a feature flag.
+
 ## Return the report
 
 Use ASD-STE100 Simplified Technical English for review prose by default. Follow a house style the user supplies.
@@ -56,10 +72,19 @@ Use the following sections in order. List findings by severity and report the ch
 - **Target:** `<resolved target>`
 - **Verdict:** `<Clean | Non-blocking findings | Changes required | Incomplete review>`
 - **Findings:** `<critical count> critical, <major count> major, <minor count> minor`
+- **Merge risk:** `<low | medium | high>`
+- **Review lane:** `<Green | Yellow | Red>`
 
 ## Summary
 
-<One short paragraph describing the change and overall assessment.>
+<One short paragraph describing the change, overall assessment, and merge risk.>
+
+## Merge risk
+
+- **Blast radius (`<low | medium | high>`):** <One sentence about the reach.>
+- **Behavioral complexity (`<low | medium | high>`):** <One sentence about the behavior change.>
+- **Potential damage (`<low | medium | high>`):** <One sentence about the production impact and reversibility.>
+- **Mitigation:** <One mitigation, or `None required.` when the merge risk is `low`.>
 
 ## Findings
 
