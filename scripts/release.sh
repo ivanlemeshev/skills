@@ -27,6 +27,7 @@ case "$level" in
 esac
 
 tag="v${version}"
+plugin_manifest=plugins/lem/.claude-plugin/plugin.json
 
 test "$(git branch --show-current)" = main || {
   echo 'Run the release from main.' >&2
@@ -36,6 +37,7 @@ test "$(git branch --show-current)" = main || {
 # Show the changes that the release commits, then ask before any change to the repository.
 echo "Latest release: ${latest_tag:-none}"
 echo "Next release: $tag"
+echo "Plugin version in $plugin_manifest: $version"
 changes=$(git status --short)
 if [ -n "$changes" ]; then
   echo 'The release commits these changes:'
@@ -50,6 +52,15 @@ case "$answer" in
     exit 1
     ;;
 esac
+
+# Claude Code updates an installed plugin only when this version changes.
+node -e '
+const fs = require("fs");
+const [file, version] = process.argv.slice(1);
+const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+manifest.version = version;
+fs.writeFileSync(file, JSON.stringify(manifest, null, 2) + "\n");
+' "$plugin_manifest" "$version"
 
 git add --all
 git diff --cached --check
