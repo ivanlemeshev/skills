@@ -24,6 +24,14 @@ claude plugin marketplace add ivanlemeshev/skills
 claude plugin install lem@lem-skills --scope user
 ```
 
+Pi:
+
+```sh
+pi install git:github.com/ivanlemeshev/skills
+```
+
+Use `/skill:<skill-name>` in Pi, such as `/skill:review`.
+
 Use `$lem:<skill-name>` in Codex or `/lem:<skill-name>` in Claude Code.
 
 ## Update
@@ -42,9 +50,15 @@ claude plugin marketplace update lem-skills
 claude plugin update lem@lem-skills
 ```
 
+Pi:
+
+```sh
+pi update --extensions
+```
+
 ## Remove
 
-These commands uninstall the plugin and remove the marketplace.
+Codex and Claude Code also remove the marketplace with these commands.
 
 Codex:
 
@@ -60,11 +74,17 @@ claude plugin uninstall lem@lem-skills --scope user
 claude plugin marketplace remove lem-skills
 ```
 
+Pi:
+
+```sh
+pi remove git:github.com/ivanlemeshev/skills
+```
+
 To install one skill without the plugin, use `gh skill install ivanlemeshev/skills <skill-name> --agent <codex|claude-code> --scope user`. Update it with `gh skill update <skill-name>`.
 
 ## Release
 
-Set the `version` in `plugins/lem/.claude-plugin/plugin.json`, then run the release from `main` after checks pass. `mise run release` defaults to a patch release. Pass `minor` or `major` when needed.
+Run the release from `main` after checks pass. `mise run release` defaults to a patch release and updates the versions in `plugins/lem/.claude-plugin/plugin.json` and `package.json` to match the release tag. Pass `minor` or `major` when needed.
 
 ```sh
 mise run check

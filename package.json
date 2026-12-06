@@ -1,0 +1,11 @@
+{
+  "name": "lem-skills",
+  "version": "2.1.2",
+  "description": "Reusable skills for software engineering.",
+  "license": "MIT",
+  "pi": {
+    "skills": [
+      "./plugins/lem/skills"
+    ]
+  }
+}
