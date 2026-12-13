@@ -6,6 +6,7 @@
 | -------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
 | `review`             | Review code changes. Give findings with evidence and a merge risk in plain technical English.                    | Git. GitHub CLI for GitHub pull request reviews. |
 | `out-of-the-tar-pit` | Apply Out of the Tar Pit to find essential state and logic and reduce accidental complexity.                     | None.                                            |
+| `simplify`           | Review completed work and apply missed opportunities for simplicity.                                             | None.                                            |
 | `technical-writing`  | Write and edit technical prose and code comments. Remove redundant sentences. Draft and review design documents. | None.                                            |
 
 ## Install from GitHub
